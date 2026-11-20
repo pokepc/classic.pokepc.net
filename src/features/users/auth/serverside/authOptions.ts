@@ -57,7 +57,9 @@ const authOptions: AuthOptions = {
       clientId: envVars.PATREON_APP_CLIENT_ID,
       clientSecret: envVars.PATREON_APP_CLIENT_SECRET,
       token: 'https://www.patreon.com/api/oauth2/token',
-      userinfo: 'https://www.patreon.com/api/oauth2/api/current_user',
+      // Patreon shut down API v1 (/api/oauth2/api/current_user) in Oct 2026, which made every
+      // Patreon sign-in fail with OAuthCallback. v2 identity returns the same `data.attributes` shape.
+      userinfo: 'https://www.patreon.com/api/oauth2/v2/identity?fields%5Buser%5D=email,full_name,image_url',
       authorization: {
         url: 'https://www.patreon.com/oauth2/authorize?response_type=code',
         params: {
